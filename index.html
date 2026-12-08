@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أرض المرح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fbfaff;
+      --surface: #ffffff;
+      --ink-main: #231f36;
+      --ink-muted: #6c6685;
+      --accent-purple: #8b6fe8;
+      --accent-mint: #5cc6b0;
+      --accent-peach: #f6a67e;
+      --accent-pink: #ef86b4;
+      --border-soft: #e6dff9;
+      --shadow-soft: 0 12px 30px rgba(67, 51, 118, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+    }
+
+    /* الشريط العلوي */
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid #f0ebfc;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-main);
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .join-btn {
+      background: #efeaff;
+      color: #563cc4;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .join-btn:hover {
+      background: #e2d8ff;
+      transform: translateY(-1px);
+    }
+
+    /* القسم الرئيسي والترحيب */
+    .hero {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      text-align: center;
+    }
+
+    .logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border: 2px dashed #cbbcf7;
+      border-radius: 26px;
+      background: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .logo-box img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p.subtitle {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    /* منطقة الاستكشاف والبطاقات حول الصورة المركزية */
+    .explore-home {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 20px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .center-showcase {
+      grid-column: 1 / -1;
+      position: relative;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f3efff 0%, #e6defd 100%);
+      border: 2px dashed #c8b8f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .center-showcase img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .activity-card {
+      width: 100%;
+      max-width: 310px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(67, 51, 118, 0.12);
+    }
+
+    .activity-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .activity-card p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .activity-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #f6f2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* قسم المغامرات */
+    .adventures-home {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .adventure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .adventure-box h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .adventure-box p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .bar {
+        padding: 12px 18px;
+      }
+
+      .explore-home {
+        grid-template-columns: 1fr;
+      }
+
+      .center-showcase {
+        width: 210px;
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#">
+      <!-- ضع هنا رابط شعارك أو صورة Base64 -->
+      <img src="logo.png" alt="شعار أرض المرح" />
+      <span class="brand-name">أرض المرح</span>
+    </a>
+    <button class="join-btn" type="button">انضمي</button>
+  </header>
+
+  <main class="hero">
+    <div class="logo-box">
+      <!-- ضع هنا رابط شعارك أو صورة Base64 -->
+      <img src="logo.png" alt="أرض المرح" />
+    </div>
+
+    <h1>أهلاً بكِ في أرض المرح</h1>
+    <p class="subtitle">اختاري مغامرتك اليوم، واكتشفي اللعب مع طفلك</p>
+
+    <section class="explore-home" aria-label="أنشطة الاستكشاف">
+      <div class="activity-card">
+        <div>
+          <h3>رحلة الانتباه</h3>
+          <p>اكتشفي ما يناسب طفلك</p>
+        </div>
+        <div class="activity-icon">🗺️</div>
+      </div>
+
+      <div class="activity-card">
+        <div>
+          <h3>أنشطة مع ماما</h3>
+          <p>وقت لعب يجمعنا</p>
+        </div>
+        <div class="activity-icon">👩‍👧</div>
+      </div>
+
+      <div class="center-showcase">
+        <!-- ضع هنا صورة الأطفال المركزية أو Base64 -->
+        <img src="kids-center.png" alt="أطفال يلعبون في أرض المرح" />
+      </div>
+
+      <div class="activity-card">
+        <div>
+          <h3>تحدي الذاكرة</h3>
+          <p>جرّبي لعبة أين اختفى؟</p>
+        </div>
+        <div class="activity-icon">🧩</div>
+      </div>
+
+      <div class="activity-card">
+        <div>
+          <h3>ألعاب التركيز</h3>
+          <p>تنمية الملاحظة خطوة بخطوة</p>
+        </div>
+        <div class="activity-icon">✨</div>
+      </div>
+    </section>
+  </main>
+
+  <section class="adventures-home" aria-label="مغامرات إضافية">
+    <div class="adventure-box">
+      <h2>ركن القصص والحكايات</h2>
+      <p>قصص قصيرة تفاعلية تناسب أوقات ما قبل النوم واللعب اليومي.</p>
+    </div>
+    <div class="adventure-box">
+      <h2>مفكرة الأنشطة الأسبوعية</h2>
+      <p>أفكار بسيطة وسريعة لتنظيم أوقات اللعب والتعلم في المنزل.</p>
+    </div>
+  </section>
+</body>
+</html>
